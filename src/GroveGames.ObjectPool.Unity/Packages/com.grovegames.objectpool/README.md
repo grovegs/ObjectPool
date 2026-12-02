@@ -3,7 +3,7 @@
 A high-performance object pooling library for .NET, Unity, and Godot with Native AOT support. Built for game development scenarios where allocation-free code is critical.
 
 [![Build Status](https://github.com/grovegs/ObjectPool/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/ObjectPool/actions/workflows/release.yml)
-[![Checks](https://github.com/grovegs/ObjectPool/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/ObjectPool/actions/workflows/checks.yml)
+[![Tests](https://github.com/grovegs/ObjectPool/actions/workflows/tests.yml/badge.svg)](https://github.com/grovegs/ObjectPool/actions/workflows/tests.yml)
 [![Latest Release](https://img.shields.io/github/v/release/grovegs/ObjectPool)](https://github.com/grovegs/ObjectPool/releases/latest)
 [![NuGet](https://img.shields.io/nuget/v/GroveGames.ObjectPool)](https://www.nuget.org/packages/GroveGames.ObjectPool)
 
