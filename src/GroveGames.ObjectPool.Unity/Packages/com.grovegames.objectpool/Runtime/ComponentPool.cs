@@ -23,7 +23,6 @@ namespace GroveGames.ObjectPool.Unity
                     return 0;
                 }
 
-                RemoveDestroyed();
                 return _items.Count;
             }
         }
