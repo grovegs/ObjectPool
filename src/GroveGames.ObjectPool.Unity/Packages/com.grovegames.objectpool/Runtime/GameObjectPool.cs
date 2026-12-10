@@ -115,7 +115,7 @@ namespace GroveGames.ObjectPool.Unity
                 return;
             }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || UNITY_ENABLE_CHECKS
             if (_items.Contains(item))
             {
                 Debug.LogError($"{item.name} was returned to the pool twice");

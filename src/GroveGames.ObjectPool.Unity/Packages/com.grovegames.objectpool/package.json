@@ -3,7 +3,7 @@
   "version": "0.5.1",
   "displayName": "GroveGames.ObjectPool",
   "description": "High-performance object pooling library for .NET, Unity, and Godot",
-  "unity": "2021.3",
+  "unity": "6000.7",
   "documentationUrl": "https://github.com/grovegs/ObjectPool",
   "changelogUrl": "https://github.com/grovegs/ObjectPool/releases",
   "licensesUrl": "https://github.com/grovegs/ObjectPool/blob/main/LICENSE",
