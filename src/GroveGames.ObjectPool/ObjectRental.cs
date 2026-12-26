@@ -1,11 +1,17 @@
 ﻿namespace GroveGames.ObjectPool;
 
-public readonly ref struct ObjectRental<T>(IObjectPool<T> pool, T item) where T : class
+public readonly ref struct ObjectRental<T> where T : class
 {
-    private readonly IObjectPool<T> _pool = pool;
-    private readonly T _item = item;
+    private readonly IObjectPool<T> _pool;
+    private readonly T _item;
 
     public T Value => _item;
+
+    public ObjectRental(IObjectPool<T> pool, T item)
+    {
+        _pool = pool;
+        _item = item;
+    }
 
     public void Dispose()
     {
