@@ -1,11 +1,17 @@
 ﻿namespace GroveGames.ObjectPool;
 
-public readonly ref struct MultiTypeObjectRental<TBase, TDerived>(IMultiTypeObjectPool<TBase> pool, TDerived item) where TBase : class where TDerived : class, TBase
+public readonly ref struct MultiTypeObjectRental<TBase, TDerived> where TBase : class where TDerived : class, TBase
 {
-    private readonly IMultiTypeObjectPool<TBase> _pool = pool;
-    private readonly TDerived _item = item;
+    private readonly IMultiTypeObjectPool<TBase> _pool;
+    private readonly TDerived _item;
 
     public TDerived Value => _item;
+
+    public MultiTypeObjectRental(IMultiTypeObjectPool<TBase> pool, TDerived item)
+    {
+        _pool = pool;
+        _item = item;
+    }
 
     public void Dispose()
     {
