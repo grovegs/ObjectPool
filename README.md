@@ -1,13 +1,11 @@
 # GroveGames.ObjectPool
 
-A high-performance object pooling library for .NET, Unity, and Godot with Native AOT support. Built for game development scenarios where allocation-free code is critical.
+Fast object pooling in C# for Unity, Godot and .NET, with pools for collections, GameObjects and components.
 
 [![Build Status](https://github.com/grovegs/ObjectPool/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/ObjectPool/actions/workflows/release.yml)
 [![Checks](https://github.com/grovegs/ObjectPool/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/ObjectPool/actions/workflows/checks.yml)
-[![Latest Release](https://img.shields.io/github/v/release/grovegs/ObjectPool)](https://github.com/grovegs/ObjectPool/releases/latest)
 [![NuGet](https://img.shields.io/nuget/v/GroveGames.ObjectPool)](https://www.nuget.org/packages/GroveGames.ObjectPool)
-
----
+[![Latest Release](https://img.shields.io/github/v/release/grovegs/ObjectPool)](https://github.com/grovegs/ObjectPool/releases/latest)
 
 ## Features
 
@@ -514,21 +512,15 @@ res://
 4. **Native AOT**: Full compatibility with ahead-of-time compilation
 5. **No Boxing**: Generic constraints ensure no boxing allocations
 
----
-
 ## Development
 
 ```bash
 dotnet test
 ```
 
----
-
 ## Contributing
 
 Contributions are welcome. Please read the [contribution guide](https://github.com/grovegs/.github/blob/main/CONTRIBUTING.md) first.
-
----
 
 ## License
 
