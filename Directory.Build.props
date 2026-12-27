@@ -26,8 +26,8 @@
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageIcon>Icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Description>High-performance object pooling library for .NET, Unity, and Godot with Native AOT support</Description>
-    <PackageTags>object-pool;performance</PackageTags>
+    <Description>Fast object pooling in C# for Unity, Godot and .NET, with pools for collections, GameObjects and components.</Description>
+    <PackageTags>object-pool;object-pooling;performance;unity;godot;gamedev</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
