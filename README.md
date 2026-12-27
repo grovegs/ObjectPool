@@ -211,7 +211,7 @@ The array grows to the highest index used, so keep indices dense: an enum value 
 
 ## Unity
 
-There are two installation steps required to use it in Unity.
+There are three installation steps required to use it in Unity.
 
 1. Install `GroveGames.ObjectPool` from NuGet using [NuGetForUnity](https://github.com/GlitchEnzo/NuGetForUnity). Open Window from NuGet → Manage NuGet Packages, search "GroveGames.ObjectPool" and press Install.
 
@@ -266,15 +266,19 @@ public class BulletSpawner : MonoBehaviour
 }
 ```
 
-### GameObjectPool with Rental Pattern
+### Returning a GameObject Later
+
+`using (_pool.Rent(out var item))` returns the object when the block ends, so it suits work that finishes inside the block. An effect has to stay visible for a while: rent it, and return it when it is done.
 
 ```csharp
+using System.Collections;
 using GroveGames.ObjectPool.Unity;
 using UnityEngine;
 
 public class EffectSpawner : MonoBehaviour
 {
     [SerializeField] private GameObject _effectPrefab;
+    [SerializeField] private float _effectDuration = 1f;
     private GameObjectPool _pool;
 
     private void Awake()
@@ -284,10 +288,20 @@ public class EffectSpawner : MonoBehaviour
 
     public void SpawnEffect(Vector3 position)
     {
-        using (_pool.Rent(out var effect))
-        {
-            effect.transform.position = position;
-        }
+        var effect = _pool.Rent();
+        effect.transform.position = position;
+        StartCoroutine(ReturnEffect(effect));
+    }
+
+    private IEnumerator ReturnEffect(GameObject effect)
+    {
+        yield return new WaitForSeconds(_effectDuration);
+        _pool.Return(effect);
+    }
+
+    private void OnDestroy()
+    {
+        _pool.Dispose();
     }
 }
 ```
@@ -332,7 +346,9 @@ public class EnemySpawner : MonoBehaviour
 }
 ```
 
-### ComponentPool with Rental Pattern
+### Returning a Component Later
+
+A projectile is returned when it hits something or leaves the level, not when it is fired:
 
 ```csharp
 using GroveGames.ObjectPool.Unity;
@@ -348,13 +364,22 @@ public class ProjectileSystem : MonoBehaviour
         _pool = new ComponentPool<Rigidbody>(_projectilePrefab, transform, 10, 100);
     }
 
-    public void FireProjectile(Vector3 position, Vector3 velocity)
+    public Rigidbody FireProjectile(Vector3 position, Vector3 velocity)
     {
-        using (_pool.Rent(out var projectile))
-        {
-            projectile.transform.position = position;
-            projectile.linearVelocity = velocity;
-        }
+        var projectile = _pool.Rent();
+        projectile.transform.position = position;
+        projectile.linearVelocity = velocity;
+        return projectile;
+    }
+
+    public void ReturnProjectile(Rigidbody projectile)
+    {
+        _pool.Return(projectile);
+    }
+
+    private void OnDestroy()
+    {
+        _pool.Dispose();
     }
 }
 ```
