@@ -1,13 +1,11 @@
 # GroveGames.ObjectPool
 
-A high-performance object pooling library for .NET, Unity, and Godot with Native AOT support. Built for game development scenarios where allocation-free code is critical.
+Fast object pooling in C# for Unity, Godot and .NET, with pools for collections, GameObjects and components.
 
 [![Build Status](https://github.com/grovegs/ObjectPool/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/ObjectPool/actions/workflows/release.yml)
 [![Checks](https://github.com/grovegs/ObjectPool/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/ObjectPool/actions/workflows/checks.yml)
-[![Latest Release](https://img.shields.io/github/v/release/grovegs/ObjectPool)](https://github.com/grovegs/ObjectPool/releases/latest)
 [![NuGet](https://img.shields.io/nuget/v/GroveGames.ObjectPool)](https://www.nuget.org/packages/GroveGames.ObjectPool)
-
----
+[![Latest Release](https://img.shields.io/github/v/release/grovegs/ObjectPool)](https://github.com/grovegs/ObjectPool/releases/latest)
 
 ## Features
 
@@ -213,7 +211,7 @@ The array grows to the highest index used, so keep indices dense: an enum value 
 
 ## Unity
 
-There are two installation steps required to use it in Unity.
+There are three installation steps required to use it in Unity.
 
 1. Install `GroveGames.ObjectPool` from NuGet using [NuGetForUnity](https://github.com/GlitchEnzo/NuGetForUnity). Open Window from NuGet → Manage NuGet Packages, search "GroveGames.ObjectPool" and press Install.
 
@@ -268,15 +266,19 @@ public class BulletSpawner : MonoBehaviour
 }
 ```
 
-### GameObjectPool with Rental Pattern
+### Returning a GameObject Later
+
+`using (_pool.Rent(out var item))` returns the object when the block ends, so it suits work that finishes inside the block. An effect has to stay visible for a while: rent it, and return it when it is done.
 
 ```csharp
+using System.Collections;
 using GroveGames.ObjectPool.Unity;
 using UnityEngine;
 
 public class EffectSpawner : MonoBehaviour
 {
     [SerializeField] private GameObject _effectPrefab;
+    [SerializeField] private float _effectDuration = 1f;
     private GameObjectPool _pool;
 
     private void Awake()
@@ -286,10 +288,20 @@ public class EffectSpawner : MonoBehaviour
 
     public void SpawnEffect(Vector3 position)
     {
-        using (_pool.Rent(out var effect))
-        {
-            effect.transform.position = position;
-        }
+        var effect = _pool.Rent();
+        effect.transform.position = position;
+        StartCoroutine(ReturnEffect(effect));
+    }
+
+    private IEnumerator ReturnEffect(GameObject effect)
+    {
+        yield return new WaitForSeconds(_effectDuration);
+        _pool.Return(effect);
+    }
+
+    private void OnDestroy()
+    {
+        _pool.Dispose();
     }
 }
 ```
@@ -334,7 +346,9 @@ public class EnemySpawner : MonoBehaviour
 }
 ```
 
-### ComponentPool with Rental Pattern
+### Returning a Component Later
+
+A projectile is returned when it hits something or leaves the level, not when it is fired:
 
 ```csharp
 using GroveGames.ObjectPool.Unity;
@@ -350,13 +364,22 @@ public class ProjectileSystem : MonoBehaviour
         _pool = new ComponentPool<Rigidbody>(_projectilePrefab, transform, 10, 100);
     }
 
-    public void FireProjectile(Vector3 position, Vector3 velocity)
+    public Rigidbody FireProjectile(Vector3 position, Vector3 velocity)
     {
-        using (_pool.Rent(out var projectile))
-        {
-            projectile.transform.position = position;
-            projectile.linearVelocity = velocity;
-        }
+        var projectile = _pool.Rent();
+        projectile.transform.position = position;
+        projectile.linearVelocity = velocity;
+        return projectile;
+    }
+
+    public void ReturnProjectile(Rigidbody projectile)
+    {
+        _pool.Return(projectile);
+    }
+
+    private void OnDestroy()
+    {
+        _pool.Dispose();
     }
 }
 ```
@@ -514,29 +537,18 @@ res://
 4. **Native AOT**: Full compatibility with ahead-of-time compilation
 5. **No Boxing**: Generic constraints ensure no boxing allocations
 
----
-
-## Testing
-
-Run tests:
+## Development
 
 ```bash
 dotnet test
 ```
 
----
-
 ## Contributing
 
-Contributions are welcome! Please:
-
-1. Fork the repository
-2. Create a feature branch
-3. Write tests for new functionality
-4. Submit a pull request
-
----
+Contributions are welcome. Please read the [contribution guide](https://github.com/grovegs/.github/blob/main/CONTRIBUTING.md) first.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Copyright © Grove Games. GroveGames.ObjectPool is open source under the [MIT license](LICENSE).
+
+[![Grove Games](https://raw.githubusercontent.com/grovegs/.github/main/images/grove-games.svg)](https://grove.gs)
