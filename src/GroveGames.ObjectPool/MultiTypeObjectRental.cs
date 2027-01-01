@@ -1,4 +1,4 @@
-﻿namespace GroveGames.ObjectPool;
+namespace GroveGames.ObjectPool;
 
 public readonly ref struct MultiTypeObjectRental<TBase, TDerived> where TBase : class where TDerived : class, TBase
 {

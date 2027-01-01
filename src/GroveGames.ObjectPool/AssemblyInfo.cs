@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 
 [assembly: InternalsVisibleTo("GroveGames.ObjectPool.Tests")]
 [assembly: InternalsVisibleTo("GroveGames.ObjectPool.Unity")]
