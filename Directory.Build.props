@@ -26,7 +26,7 @@
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageIcon>Icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Description>Fast object pooling in C# for Unity, Godot and .NET, with pools for collections, GameObjects and components.</Description>
+    <Description>Fast object pooling in C# for Unity, Godot and .NET, with thread-safe variants and pools for collections, GameObjects and components.</Description>
     <PackageTags>object-pool;object-pooling;performance;unity;godot;gamedev</PackageTags>
   </PropertyGroup>
 
