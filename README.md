@@ -1,6 +1,6 @@
 # GroveGames.ObjectPool
 
-Reuse objects instead of creating new ones: fast pools for collections, GameObjects and your own types. C# for Unity, Godot and .NET.
+Reuse objects instead of creating new ones: fast pools for collections and your own types, plus GameObjects in Unity. C# for Unity, Godot and .NET.
 
 [![Build Status](https://github.com/grovegs/ObjectPool/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/ObjectPool/actions/workflows/release.yml)
 [![Checks](https://github.com/grovegs/ObjectPool/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/ObjectPool/actions/workflows/checks.yml)

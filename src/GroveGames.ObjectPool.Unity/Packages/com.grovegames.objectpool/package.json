@@ -2,7 +2,7 @@
   "name": "com.grovegames.objectpool",
   "version": "0.6.1",
   "displayName": "GroveGames.ObjectPool",
-  "description": "Reuse objects instead of creating new ones: fast pools for collections, GameObjects and your own types. C# for Unity, Godot and .NET.",
+  "description": "Reuse objects instead of creating new ones: fast pools for collections and your own types, plus GameObjects in Unity. C# for Unity, Godot and .NET.",
   "unity": "6000.7",
   "documentationUrl": "https://github.com/grovegs/ObjectPool",
   "changelogUrl": "https://github.com/grovegs/ObjectPool/releases",
