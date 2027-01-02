@@ -1,6 +1,6 @@
 # GroveGames.ObjectPool
 
-Fast object pooling in C# for Unity, Godot and .NET, with thread-safe variants and pools for collections, GameObjects and components.
+Reuse objects instead of creating new ones: fast pools for collections, GameObjects and your own types. C# for Unity, Godot and .NET.
 
 [![Build Status](https://github.com/grovegs/ObjectPool/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/ObjectPool/actions/workflows/release.yml)
 [![Checks](https://github.com/grovegs/ObjectPool/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/ObjectPool/actions/workflows/checks.yml)
